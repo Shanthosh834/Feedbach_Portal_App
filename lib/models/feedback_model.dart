@@ -1,0 +1,35 @@
+class FeedbackModel {
+  final String id;
+  final String userId;
+  final String userName;
+  final double rating;
+  final String comment;
+  final DateTime timestamp;
+
+  FeedbackModel({
+    required this.id,
+    required this.userId,
+    required this.userName,
+    required this.rating,
+    required this.comment,
+    required this.timestamp,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'userId': userId,
+        'userName': userName,
+        'rating': rating,
+        'comment': comment,
+        'timestamp': timestamp.toIso8601String(),
+      };
+
+  factory FeedbackModel.fromJson(Map<String, dynamic> json) => FeedbackModel(
+        id: json['id'],
+        userId: json['userId'],
+        userName: json['userName'],
+        rating: json['rating'],
+        comment: json['comment'],
+        timestamp: DateTime.parse(json['timestamp']),
+      );
+}
